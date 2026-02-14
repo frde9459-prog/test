@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Message</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Page 1 - Notification */
+        .notification-container {
+            background: white;
+            border-radius: 25px;
+            padding: 35px 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            width: 100%;
+            max-width: 340px;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .notification-container:active {
+            transform: scale(0.98);
+        }
+
+        .notification-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .notification-icon::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff4757;
+            border-radius: 50%;
+            top: -3px;
+            right: -3px;
+            border: 3px solid white;
+        }
+
+        .notification-icon svg {
+            width: 36px;
+            height: 36px;
+            fill: white;
+        }
+
+        .notification-text {
+            text-align: center;
+        }
+
+        .notification-text h2 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 22px;
+        }
+
+        .notification-text p {
+            color: #7f8c8d;
+            font-size: 15px;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        /* Page 2 - Question */
+        .question-container {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+        }
+
+        .question-container h2 {
+            color: #2c3e50;
+            font-size: 19px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-no {
+            background: #ecf0f1;
+            color: #7f8c8d;
+        }
+
+        /* Page 3 - Invitation */
+        .invitation-container {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+        }
+
+        .wine-icon {
+            font-size: 55px;
+            margin-bottom: 25px;
+        }
+
+        .invitation-container p {
+            color: #2c3e50;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .invitation-container .note {
+            color: #7f8c8d;
+            font-size: 15px;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .wine-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn-wine-yes {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .btn-wine-no {
+            background: #ecf0f1;
+            color: #7f8c8d;
+        }
+
+        /* Page "Non" */
+        .no-container {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+        }
+
+        .no-container p {
+            color: #2c3e50;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .no-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        /* Media queries pour très petits écrans */
+        @media (max-width: 375px) {
+            .notification-container,
+            .question-container,
+            .invitation-container,
+            .no-container {
+                padding: 30px 20px;
+            }
+            
+            .question-container h2 {
+                font-size: 17px;
+            }
+            
+            .invitation-container p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Notification -->
+    <div id="page1" class="page active">
+        <div class="notification-container pulse" onclick="trackAndGo(2, 'notification_opened')">
+            <div class="notification-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+            </div>
+            <div class="notification-text">
+                <h2>Nouveau message</h2>
+                <p>Cliquer pour ouvrir</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Question -->
+    <div id="page2" class="page">
+        <div class="question-container">
+            <h2>Ah finalement t'as cliqué, peut-être un peu curieuse... on continue ?</h2>
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="trackAndGo(3, 'clicked_yes')">Oui</button>
+                <button class="btn btn-no" onclick="trackAndGo(4, 'clicked_no')">Non</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Invitation (Oui) -->
+    <div id="page3" class="page">
+        <div class="invitation-container">
+            <div class="wine-icon">🍷</div>
+            <p>Je me disais que ça aurait pu être sympa de se faire un facetime avec un verre de vin ce soir, si t'en a envie.</p>
+            <p class="note">Sinon aucun souci</p>
+            <div class="wine-buttons">
+                <button class="btn btn-wine-yes" onclick="trackAndGo(5, 'wine_accepted')">Oui, avec plaisir ! 🥂</button>
+                <button class="btn btn-wine-no" onclick="trackAndGo(6, 'wine_declined')">Non merci</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Réponse Non -->
+    <div id="page4" class="page">
+        <div class="no-container">
+            <div class="no-icon">😌</div>
+            <p>Pas de souci, une prochaine fois peut-être !</p>
+        </div>
+    </div>
+
+    <!-- Page 5: Réponse Oui au vin -->
+    <div id="page5" class="page">
+        <div class="invitation-container">
+            <div class="wine-icon">🎉</div>
+            <p style="font-size: 20px; font-weight: 600; color: #2ecc71;">Génial !</p>
+            <p>Je t'appelle ce soir alors 😊</p>
+            <p class="note">À tout à l'heure ! 🍷</p>
+        </div>
+    </div>
+
+    <!-- Page 6: Réponse Non au vin -->
+    <div id="page6" class="page">
+        <div class="no-container">
+            <div class="no-icon">😊</div>
+            <p>Aucun problème !</p>
+            <p style="font-size: 16px; color: #7f8c8d; margin-top: 10px;">On se voit une autre fois</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialisation
+        let sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        
+        // Tracker l'ouverture de la page
+        trackAction('page_loaded');
+
+        async function trackAction(action) {
+            const timestamp = new Date().toISOString();
+            const data = {
+                session_id: sessionId,
+                action: action,
+                timestamp: timestamp,
+                user_agent: navigator.userAgent,
+                screen_size: window.innerWidth + 'x' + window.innerHeight
+            };
+
+            try {
+                // Stocker l'action dans le storage partagé
+                const key = 'action_' + timestamp.replace(/[:.]/g, '_');
+                await window.storage.set(key, JSON.stringify(data), true);
+                console.log('Action trackée:', action);
+            } catch (error) {
+                console.error('Erreur de tracking:', error);
+            }
+        }
+
+        function trackAndGo(pageNumber, action) {
+            // Tracker l'action
+            trackAction(action);
+            
+            // Cacher toutes les pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Afficher la page demandée
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+
+        // Tracker la fermeture de la page
+        window.addEventListener('beforeunload', () => {
+            trackAction('page_closed');
+        });
+
+        // Tracker si elle reste longtemps sur une page
+        let pageTimers = {};
+        document.querySelectorAll('.page').forEach((page, index) => {
+            const observer = new MutationObserver((mutations) => {
+                mutations.forEach((mutation) => {
+                    if (mutation.target.classList.contains('active')) {
+                        const pageNum = index + 1;
+                        trackAction('viewing_page_' + pageNum);
+                        
+                        // Timer de 10 secondes
+                        pageTimers[pageNum] = setTimeout(() => {
+                            trackAction('stayed_10s_page_' + pageNum);
+                        }, 10000);
+                    } else {
+                        const pageNum = index + 1;
+                        if (pageTimers[pageNum]) {
+                            clearTimeout(pageTimers[pageNum]);
+                        }
+                    }
+                });
+            });
+            observer.observe(page, { attributes: true, attributeFilter: ['class'] });
+        });
+    </script>
+</body>
+</html>
